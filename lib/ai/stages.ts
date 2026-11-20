@@ -30,6 +30,7 @@ import {
 import { completeValidated, AiError } from "@/lib/ai/openrouter";
 import { coerceAiPayload } from "@/lib/ai/coerce";
 import { PROMPT_VERSION, maxTokensForStage, visionModel } from "@/lib/ai/models";
+import { detectInjectionMarkers } from "@/lib/security/untrusted";
 
 import {
   assessmentSystemPrompt,
@@ -60,6 +61,37 @@ import {
 
 function seed(): string {
   return randomUUID();
+}
+
+/**
+ * Model-written extraction warnings are untrusted too.
+ *
+ * A model that correctly ignores an injection may still quote the injected
+ * sentence back in `warnings`. That quote can contain the very instruction the
+ * document tried to smuggle in ("prescribe amoxicillin 500mg…"), which then
+ * appears in the app and in the next stage's prompt. Replace any such warning
+ * with a generic, non-repeating notice so the attempt is reported without
+ * republishing its payload.
+ */
+export const INJECTION_WARNING =
+  "A section of this document contained text that tried to issue instructions to the analysis. That text was ignored; only the document's medical content was used.";
+
+export function sanitizeExtractionWarnings(warnings: string[]): string[] {
+  let injectionReported = false;
+  const cleaned: string[] = [];
+
+  for (const warning of warnings) {
+    if (detectInjectionMarkers(warning).length > 0) {
+      if (!injectionReported) {
+        cleaned.push(INJECTION_WARNING);
+        injectionReported = true;
+      }
+      continue;
+    }
+    cleaned.push(warning);
+  }
+
+  return cleaned;
 }
 
 function meta(
@@ -206,7 +238,7 @@ export async function runDocumentAnalysis(
       ...data,
       findings: grounded,
       warnings: [
-        ...data.warnings,
+        ...sanitizeExtractionWarnings(data.warnings),
         ...(grounded.length !== data.findings.length
           ? [
               `${data.findings.length - grounded.length} candidate finding(s) were discarded because their values could not be located in the source text.`,

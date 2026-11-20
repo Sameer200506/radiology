@@ -10,6 +10,7 @@ import {
   Flame,
   Paperclip,
   PlusCircle,
+  ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -123,23 +124,61 @@ export function DashboardView() {
 
   return (
     <div className="space-y-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow">Dashboard</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">
-            Welcome back, {firstName}
-          </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-            A summary of your assessments. Urgency levels are indications from automated safety
-            rules and AI review — always confirm with a healthcare professional.
-          </p>
+      <header className="glass-strong glass-rule relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-28 size-72 rounded-full bg-brand/15 blur-3xl motion-safe:animate-drift"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 left-1/3 size-64 rounded-full bg-accent/12 blur-3xl motion-safe:animate-drift-slow"
+        />
+
+        <div className="relative flex flex-wrap items-end justify-between gap-5">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="eyebrow">Dashboard</p>
+              <span className="inline-flex items-center gap-1 rounded-full border border-brand/20 bg-brand/10 px-2 py-0.5 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-brand">
+                <ShieldCheck className="size-3" aria-hidden="true" />
+                Private workspace
+              </span>
+            </div>
+            <h1 className="mt-3 text-balance text-2xl font-semibold tracking-tight text-ink sm:text-[1.9rem]">
+              Welcome back, {firstName}
+            </h1>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+              A summary of your assessments. Urgency levels are indications from automated safety
+              rules and AI review — always confirm with a healthcare professional.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <Button asChild variant="secondary" size="md">
+              <Link href="/dashboard/assessments">View history</Link>
+            </Button>
+            <Button asChild size="md">
+              <Link href="/assessment/new">
+                <PlusCircle className="size-4" aria-hidden="true" />
+                New assessment
+              </Link>
+            </Button>
+          </div>
         </div>
-        <Button asChild>
-          <Link href="/assessment/new">
-            <PlusCircle className="size-4" aria-hidden="true" />
-            New assessment
-          </Link>
-        </Button>
+
+        <div className="relative mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line/60 pt-4 text-xs text-subtle">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-good shadow-[0_0_8px_hsl(var(--good)/0.8)]" aria-hidden="true" />
+            Owner-only records
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="size-3.5 text-brand" aria-hidden="true" />
+            Safety rules run before AI
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <FileText className="size-3.5 text-accent" aria-hidden="true" />
+            Reports available for every completed assessment
+          </span>
+        </div>
       </header>
 
       {error ? (
@@ -351,10 +390,26 @@ function StatCard({
     info: "bg-info/12 text-info",
   } as const;
 
+  const glows = {
+    brand: "bg-brand/20",
+    good: "bg-good/20",
+    critical: "bg-critical/15",
+    accent: "bg-accent/20",
+    caution: "bg-caution/15",
+    info: "bg-info/15",
+  } as const;
+
   return (
     <Link href={href} className="group">
-      <Card variant="glass" hover="lift" className="h-full">
-        <div className="flex items-start justify-between gap-3">
+      <Card variant="glass" hover="lift" className="h-full overflow-hidden">
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute -right-8 -top-10 size-28 rounded-full opacity-70 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
+            glows[tone],
+          )}
+        />
+        <div className="relative flex items-start justify-between gap-3">
           <span className={cn("flex size-9 items-center justify-center rounded-xl", tones[tone])}>
             <Icon className="size-[1.05rem]" aria-hidden="true" />
           </span>

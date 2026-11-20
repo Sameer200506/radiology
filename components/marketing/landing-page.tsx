@@ -68,21 +68,43 @@ const CAPABILITIES = [
     icon: FileSearch,
     title: "Report text analysis",
     body: "Laboratory values, reference ranges and radiology impressions are transcribed exactly as printed. A value that is not in the document is never invented — it is reported as absent.",
+    accent: "brand",
   },
   {
     icon: GitBranch,
     title: "Ranked possible explanations",
     body: "Two to five candidate explanations, each with why it may fit the evidence you gave and what a clinician would do to confirm or exclude it. Always labelled as possibilities, never conclusions.",
+    accent: "accent",
   },
   {
     icon: ShieldCheck,
     title: "A real safety layer",
     body: "A deterministic rule engine inspects your words for time-critical warning signs before and independently of any AI, and will raise urgency even when the model suggests something lower.",
+    accent: "good",
   },
   {
     icon: HeartPulse,
     title: "Honest about uncertainty",
     body: "No fake confidence scores, no fabricated measurements, no pretending an image was read when it was not. Limitations are stated on every result.",
+    accent: "info",
+  },
+] as const;
+
+const TRUST_SIGNALS = [
+  {
+    icon: FileSearch,
+    title: "Grounded transcription",
+    body: "Every value is copied from your document — or discarded and reported as absent.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Safety before AI",
+    body: "Deterministic red-flag rules run first and can only raise urgency, never lower it.",
+  },
+  {
+    icon: Lock,
+    title: "Owner-only storage",
+    body: "Uploads and assessments stay scoped to the account that created them.",
   },
 ] as const;
 
@@ -303,20 +325,40 @@ export function LandingPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55, duration: 0.5 }}
-                className="glass absolute -bottom-6 -left-4 hidden w-48 rounded-2xl p-3.5 sm:block"
+                className="glass mt-4 flex items-start gap-3 rounded-2xl p-4"
               >
-                <p className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-subtle">
-                  Safety layer
-                </p>
-                <p className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
-                  <ShieldCheck className="size-4 text-good" aria-hidden="true" />
-                  Runs before AI
-                </p>
-                <p className="mt-1 text-[0.6875rem] leading-relaxed text-subtle">
-                  Deterministic rules can only raise urgency.
-                </p>
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-good/10 text-good">
+                  <ShieldCheck className="size-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Deterministic safety layer</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-subtle">
+                    The rule engine runs before any model and can only raise urgency.
+                  </p>
+                </div>
               </motion.div>
             </motion.div>
+          </div>
+
+          {/* Trust strip */}
+          <div className="mt-14 grid gap-3 sm:grid-cols-3">
+            {TRUST_SIGNALS.map((signal) => {
+              const Icon = signal.icon;
+              return (
+                <div
+                  key={signal.title}
+                  className="glass-subtle flex items-start gap-3 rounded-2xl p-4"
+                >
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-brand/15 bg-brand/10 text-brand">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-ink">{signal.title}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-subtle">{signal.body}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -325,9 +367,9 @@ export function LandingPage() {
       <Section
         id="how-it-works"
         eyebrow="How it works"
-        title="Four steps, one small number of model calls"
-        description="Built to be cheap to run and honest about what it did at each stage."
-        className="py-8"
+        title="Four steps from symptoms to a structured report"
+        description="A short, guided flow that shows what it used at every stage — no long forms and no invented results."
+        className="py-12 sm:py-16"
       >
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, index) => {
@@ -383,10 +425,21 @@ export function LandingPage() {
         <div className="grid gap-4 md:grid-cols-2">
           {CAPABILITIES.map((item) => {
             const Icon = item.icon;
+            const tone = {
+              brand: "border-brand/20 bg-gradient-to-br from-brand/15 to-brand/5 text-brand",
+              accent: "border-accent/20 bg-gradient-to-br from-accent/15 to-accent/5 text-accent",
+              good: "border-good/20 bg-gradient-to-br from-good/15 to-good/5 text-good",
+              info: "border-info/20 bg-gradient-to-br from-info/15 to-info/5 text-info",
+            }[item.accent];
             return (
               <Card key={item.title} variant="glass" hover="lift" padding="lg" className="group">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-11 items-center justify-center rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/15 to-brand/5 text-brand shadow-[inset_0_1px_0_hsl(0_0%_100%/0.35)] transition-transform duration-300 group-hover:scale-105">
+                  <span
+                    className={cn(
+                      "flex size-11 items-center justify-center rounded-2xl border shadow-[inset_0_1px_0_hsl(0_0%_100%/0.35)] transition-transform duration-300 group-hover:scale-105",
+                      tone,
+                    )}
+                  >
                     <Icon className="size-[1.15rem]" aria-hidden="true" />
                   </span>
                   <h3 className="text-sm font-semibold tracking-tight text-ink">{item.title}</h3>
@@ -446,7 +499,7 @@ export function LandingPage() {
         id="privacy"
         eyebrow="Privacy"
         title="Private by default, and honest about the limits"
-        className="py-8"
+        className="py-12 sm:py-16"
       >
         <div className="grid gap-4 md:grid-cols-3">
           {PRIVACY_POINTS.map((item) => {
