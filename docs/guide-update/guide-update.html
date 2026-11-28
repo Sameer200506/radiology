@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MedAssist AI — Guide Update 2026.11</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --line: #dbe4ec;
+    --paper: #ffffff;
+    --wash: #f6f9fb;
+    --brand: #0f766e;
+    --brand-soft: #e6f4f1;
+    --violet: #6d28d9;
+    --violet-soft: #f1ebff;
+    --amber: #b45309;
+    --amber-soft: #fff7e6;
+    --blue: #1d4ed8;
+    --blue-soft: #eaf1ff;
+    --red: #b91c1c;
+    --red-soft: #fdecec;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: var(--body);
+    background: var(--paper);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.55;
+  }
+
+  @page { size: A4; margin: 16mm 15mm 17mm; }
+
+  p { margin: 0 0 8pt; }
+  h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.15; break-after: avoid; }
+  h2 { font-size: 21pt; letter-spacing: -0.02em; margin-bottom: 5pt; }
+  h3 { font-size: 13.4pt; letter-spacing: -0.01em; margin: 14pt 0 5pt; }
+  h4 { font-size: 10.8pt; margin: 11pt 0 4pt; }
+  ul, ol { margin: 0 0 9pt 16pt; padding: 0; }
+  li { margin-bottom: 3.5pt; }
+  strong { color: var(--ink); }
+  a { color: var(--brand); text-decoration: none; }
+
+  .eyebrow {
+    font-size: 7.6pt;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 5pt;
+  }
+  .lede { font-size: 11.6pt; line-height: 1.5; color: #475569; max-width: 165mm; }
+
+  .section { break-before: page; }
+  .section.flow { break-before: auto; }
+  .section.flow .section-head { margin-top: 17pt; }
+  .section-head { border-bottom: 1.5pt solid var(--ink); padding-bottom: 8pt; margin-bottom: 13pt; break-after: avoid; }
+  .section-head h2 { max-width: 160mm; }
+  .section-head .lede { margin-top: 5pt; }
+
+  /* Cover */
+  .cover {
+    height: 264mm;
+    margin: -16mm -15mm 0;
+    padding: 22mm 18mm 18mm;
+    color: #e8f4f2;
+    background:
+      radial-gradient(120% 90% at 85% 8%, rgba(124, 58, 237, 0.35), transparent 55%),
+      radial-gradient(95% 75% at 8% 88%, rgba(13, 148, 136, 0.36), transparent 58%),
+      linear-gradient(145deg, #071a22 0%, #0b252c 48%, #111a35 100%);
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 13mm 13mm;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 78%);
+  }
+  .cover > * { position: relative; }
+  .cover .brandline { display: flex; align-items: center; gap: 10pt; margin-bottom: 30mm; }
+  .mark {
+    width: 13mm; height: 13mm; border-radius: 4mm;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, #0d9488, #6d28d9);
+    box-shadow: 0 5mm 12mm rgba(13,148,136,0.25);
+    color: white; font-weight: 800; font-size: 15pt;
+  }
+  .brandline .name { color: white; font-size: 13pt; font-weight: 650; letter-spacing: -0.01em; }
+  .brandline .sub { color: #8fb9b4; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2pt; }
+
+  .cover .kicker { color: #7dd3c7; font-size: 8.6pt; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; margin-bottom: 8pt; }
+  .cover h1 { color: white; font-size: 46pt; line-height: 0.98; letter-spacing: -0.035em; max-width: 150mm; }
+  .cover h1 .thin { color: #a7b6d6; font-weight: 300; }
+  .cover .deck { color: #c9d8e6; font-size: 12pt; line-height: 1.5; max-width: 132mm; margin-top: 10pt; }
+
+  .cover .rule { width: 36mm; height: 2.5pt; background: linear-gradient(90deg, #2dd4bf, #8b5cf6); margin: 15mm 0 8mm; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 12mm; max-width: 160mm; }
+  .meta .k { color: #7f9fb7; font-size: 7.4pt; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 2pt; }
+  .meta .v { color: #f1f7fa; font-size: 10.4pt; line-height: 1.35; }
+  .meta .v code { color: #b9f2e8; background: rgba(255,255,255,0.08); padding: 1pt 4pt; border-radius: 3pt; font-size: 9pt; }
+
+  .cover .inside {
+    margin-top: 18mm;
+    border-top: 0.6pt solid rgba(255,255,255,0.18);
+    padding-top: 6mm;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm;
+  }
+  .cover .inside .k { color: #7dd3c7; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 2pt; }
+  .cover .inside .v { color: #dbe8f2; font-size: 8.6pt; line-height: 1.4; }
+  .cover .disclaimer {
+    position: absolute; left: 18mm; right: 18mm; bottom: 14mm;
+    color: #94aebf; font-size: 7.6pt; line-height: 1.4;
+    border-top: 0.6pt solid rgba(255,255,255,0.14); padding-top: 4mm;
+  }
+
+  /* Generic components */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; }
+
+  .stat {
+    border: 0.7pt solid var(--line);
+    border-radius: 8pt;
+    padding: 9pt 10pt;
+    background: linear-gradient(180deg, #ffffff, #f8fbfc);
+    break-inside: avoid;
+  }
+  .stat .n { color: var(--ink); font-size: 20pt; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .stat .l { color: var(--muted); font-size: 7.8pt; margin-top: 4pt; }
+  .stat .d { color: var(--brand); font-size: 7.4pt; margin-top: 2pt; }
+
+  .callout {
+    border-left: 3pt solid var(--brand);
+    background: var(--brand-soft);
+    padding: 8pt 10pt;
+    border-radius: 0 6pt 6pt 0;
+    margin: 9pt 0;
+    break-inside: avoid;
+  }
+  .callout.amber { border-color: #d97706; background: var(--amber-soft); }
+  .callout.red { border-color: #dc2626; background: var(--red-soft); }
+  .callout.violet { border-color: #7c3aed; background: var(--violet-soft); }
+  .callout .t { color: var(--ink); font-weight: 700; font-size: 9.4pt; margin-bottom: 2pt; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .tag {
+    display: inline-block;
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 1.5pt 5pt;
+    white-space: nowrap;
+  }
+  .tag.feat { color: #065f46; background: #d1fae5; }
+  .tag.fix { color: #92400e; background: #fef3c7; }
+  .tag.docs { color: #3730a3; background: #e0e7ff; }
+  .tag.ui { color: #6b21a8; background: #f3e8ff; }
+  .tag.sec { color: #9f1239; background: #ffe4e6; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.3pt; line-height: 1.35; }
+  th {
+    text-align: left;
+    color: #475569;
+    font-size: 7.1pt;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    background: #f1f5f9;
+    border-bottom: 1pt solid #cbd5e1;
+    padding: 4.5pt 5pt;
+  }
+  td { padding: 4.5pt 5pt; border-bottom: 0.6pt solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #fbfdfe; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  code, .mono {
+    font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    font-size: 0.9em;
+    color: #0f172a;
+    background: #eef4f7;
+    padding: 0.6pt 3pt;
+    border-radius: 2.5pt;
+  }
+  pre {
+    font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    font-size: 7.3pt;
+    line-height: 1.45;
+    color: #d8e5ee;
+    background: #0c1b24;
+    border-radius: 6pt;
+    padding: 8pt 10pt;
+    margin: 5pt 0 10pt;
+    overflow: hidden;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+  pre .c { color: #7fa6b8; }
+  pre .g { color: #7dd3c7; }
+
+  figure { margin: 7pt 0 10pt; break-inside: avoid; }
+  figure img { display: block; width: 100%; border: 0.7pt solid #cfdde5; border-radius: 5pt; background: white; }
+  figcaption { color: var(--muted); font-size: 7.4pt; line-height: 1.4; margin-top: 3.5pt; }
+  figcaption b { color: #475569; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; align-items: start; }
+  .shots figure { margin: 0; }
+  .evidence-row { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 11pt; align-items: start; margin-top: 4pt; }
+
+  .kv { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+  .kv td:first-child { width: 31%; color: var(--muted); }
+  .kv td { border-bottom: 0.6pt solid var(--line); padding: 3.6pt 4pt; }
+
+  .checklist { list-style: none; margin: 0 0 10pt 0; padding: 0; }
+  .checklist li { position: relative; padding-left: 15pt; margin-bottom: 4pt; }
+  .checklist li::before {
+    content: "";
+    position: absolute; left: 0; top: 2.2pt;
+    width: 7pt; height: 7pt; border-radius: 2pt;
+    border: 0.9pt solid #94a3b8; background: white;
+  }
+
+  .chart { border: 0.7pt solid var(--line); border-radius: 8pt; padding: 10pt 11pt 7pt; background: #fbfdfe; break-inside: avoid; }
+  .bars { display: flex; align-items: flex-end; gap: 10pt; height: 28mm; border-bottom: 0.7pt solid #cbd5e1; padding: 0 2pt; }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .bar .fill { width: 100%; max-width: 13mm; border-radius: 3pt 3pt 0 0; background: linear-gradient(180deg, #2dd4bf, #0f766e); }
+  .bar .fill.hot { background: linear-gradient(180deg, #a78bfa, #6d28d9); }
+  .bar .lbl { font-size: 6.8pt; color: var(--muted); margin-top: 3pt; white-space: nowrap; }
+  .bar .cnt { font-size: 7.2pt; color: var(--ink); font-weight: 700; margin-bottom: 2pt; }
+
+  .footnote { color: var(--muted); font-size: 7.6pt; line-height: 1.45; border-top: 0.6pt solid var(--line); padding-top: 5pt; margin-top: 7pt; }
+
+  .release {
+    border: 0.7pt solid var(--line);
+    border-radius: 9pt;
+    padding: 11pt 12pt;
+    margin: 10pt 0;
+    break-inside: avoid;
+    background: white;
+  }
+  .release .top { display: flex; justify-content: space-between; gap: 10pt; align-items: flex-start; }
+  .release h3 { margin: 0; font-size: 14pt; }
+  .release .meta { color: var(--muted); font-size: 7.6pt; white-space: nowrap; text-align: right; }
+  .release .meta code { font-size: 7.2pt; }
+  .release .why { color: #475569; font-size: 9.2pt; margin-top: 5pt; }
+  .release .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 11pt; margin-top: 7pt; }
+  .release .box { background: var(--wash); border: 0.6pt solid #e3ecf2; border-radius: 6pt; padding: 7pt 8pt; }
+  .release .box .k { color: var(--muted); font-size: 6.9pt; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3pt; }
+  .release ul { margin: 0 0 0 12pt; }
+  .release li { margin-bottom: 2.5pt; }
+
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14pt; margin-top: 8pt; }
+  .toc .item { border-bottom: 0.6pt solid var(--line); padding: 5pt 0; font-size: 9pt; }
+  .toc .item b { color: var(--ink); }
+  .toc .item span { color: var(--muted); font-size: 7.4pt; display: block; margin-top: 1pt; }
+
+  .small { font-size: 8.4pt; }
+  .muted { color: var(--muted); }
+  .nowrap { white-space: nowrap; }
+  .mt0 { margin-top: 0; }
+  .mb0 { margin-bottom: 0; }
+  .spacer { height: 7pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div class="brandline">
+    <div class="mark">✚</div>
+    <div>
+      <div class="name">MedAssist AI</div>
+      <div class="sub">Educational clinical decision support</div>
+    </div>
+  </div>
+
+  <div class="kicker">Documentation update · 2026.11</div>
+  <h1>Guide<br><span class="thin">Update</span></h1>
+  <p class="deck">Release notes, documentation deltas, verified screenshots, and the git evidence behind them — everything needed to bring the MedAssist AI guide up to date.</p>
+
+  <div class="rule"></div>
+
+  <div class="meta-grid">
+    <div class="meta">
+      <div class="k">Repository</div>
+      <div class="v">github.com/Sameer200506/radiology</div>
+    </div>
+    <div class="meta">
+      <div class="k">Branch / HEAD</div>
+      <div class="v"><code>main</code> @ <code>1617a54</code></div>
+    </div>
+    <div class="meta">
+      <div class="k">HEAD date</div>
+      <div class="v">3 November 2026, 10:48 IST</div>
+    </div>
+    <div class="meta">
+      <div class="k">Document date</div>
+      <div class="v">9 November 2026</div>
+    </div>
+    <div class="meta">
+      <div class="k">Update window</div>
+      <div class="v">8 October – 3 November 2026</div>
+    </div>
+    <div class="meta">
+      <div class="k">Guide baseline</div>
+      <div class="v"><code>ac16543</code> — Build MedAssist AI</div>
+    </div>
+  </div>
+
+  <div class="inside">
+    <div>
+      <div class="k">16 commits</div>
+      <div class="v">Since the application baseline, across 96 files.</div>
+    </div>
+    <div>
+      <div class="k">+9,100 / −1,136</div>
+      <div class="v">Lines added and removed in the update window.</div>
+    </div>
+    <div>
+      <div class="k">442 tests</div>
+      <div class="v">Unit suite passing; the guide still says 324.</div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    MedAssist AI is an educational clinical decision-support sandbox. It is not a diagnostic device, does not examine anyone, does not order tests or prescribe, and must not replace professional medical care. Every output is AI-generated decision support from user-supplied information and must be independently verified. The screenshots in this document use synthetic or illustrative data only.
+  </div>
+</section>
+
+<!-- ============================================================ 1. SUMMARY -->
+<section>
+  <div class="section-head">
+    <div class="eyebrow">01 · Executive summary</div>
+    <h2>What changed, and what the guide needs to say</h2>
+    <p class="lede">The application moved from a single-provider, single-design baseline to a multi-provider, per-user billing, local-storage-capable product. This update records that delta in a form that can be pasted into — or read alongside — the existing guide.</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="stat"><div class="n">16</div><div class="l">commits after baseline</div><div class="d">8 Oct → 3 Nov</div></div>
+    <div class="stat"><div class="n">96</div><div class="l">files touched</div><div class="d">+9,100 / −1,136</div></div>
+    <div class="stat"><div class="n">442</div><div class="l">unit tests passing</div><div class="d">19 files · 2.07 s</div></div>
+    <div class="stat"><div class="n">15</div><div class="l">new environment variables</div><div class="d">3 feature areas</div></div>
+  </div>
+
+  <h3>Six changes the guide must cover</h3>
+  <ol>
+    <li><strong>Per-user ChatGPT plan connections</strong> (commit <code>1617a54</code>, 3 Nov). Any signed-in user can connect their own ChatGPT Plus/Pro account; their AI requests then run on that plan with <code>store: false</code>, not on the deployment key.</li>
+    <li><strong>Glassmorphism design system</strong> (commit <code>3a8fec6</code>, 22 Oct). 38 files, new tokens and surfaces, new Radix-based primitives, and a light/dark system that changes the screenshots throughout the guide.</li>
+    <li><strong>Local storage driver, bucket diagnostics, and free-tier vision</strong> (commit <code>fd841f1</code>, 22 Oct). <code>STORAGE_DRIVER=local</code> removes Firebase Storage as a local prerequisite; storage health is checked before upload; vision availability is explicit.</li>
+    <li><strong>Google Gemini as an alternative provider</strong> (commits <code>47127a4</code>, <code>156f98c</code>, <code>2c626c3</code>, 17–18 Oct). Either key is enough; Gemini takes precedence; model defaults were corrected and question-generation resilience was raised.</li>
+    <li><strong>Wizard and session reliability</strong> (commits <code>9da0cf1</code> … <code>81c9e20</code>, 17 Oct). Question loading, step saves, resume, status tracking, bounded Firestore calls, and the missing-database diagnostic.</li>
+    <li><strong>Deployment and auth fixes</strong> (commits <code>c42f693</code> … <code>fa08c57</code>, 8–14 Oct). Plain-HTTP sign-in, LAN/Vercel session cookies, the cookie race, and the lazy Firebase Admin load that caused Vercel module crashes.</li>
+  </ol>
+
+  <div class="callout amber">
+    <div class="t">The guide's test count is stale</div>
+    <p>The README still says <strong>324 unit tests</strong>. The suite now reports <strong>442 passing tests across 19 unit files</strong>, plus the separate live integration project. This is the single most visible factual drift in the guide and should be corrected in §7 and in the project-structure footer.</p>
+  </div>
+
+  <div class="callout">
+    <div class="t">Verification basis</div>
+    <p>Repository facts are read from git at <code>1617a54</code>. The unit suite was executed on 9 November 2026 (442 passed). A production build was created and served locally; the current-UI screenshots in this document were captured from that build at 1440 px, not from mockups. The live OpenRouter integration suite was not run because it spends tokens.</p>
+  </div>
+
+  <div class="toc">
+    <div class="item"><b>02 · Repository snapshot</b><span>Git facts, activity, and build status</span></div>
+    <div class="item"><b>03 · Commit ledger</b><span>Every commit after the baseline</span></div>
+    <div class="item"><b>04 · Release highlights</b><span>Five deep dives with screenshots</span></div>
+    <div class="item"><b>05 · Guide update checklist</b><span>Section-by-section edits</span></div>
+    <div class="item"><b>06 · Environment variables</b><span>15 new keys and defaults</span></div>
+    <div class="item"><b>07 · Screenshot gallery</b><span>Current UI, light and dark</span></div>
+    <div class="item"><b>08 · Verification log</b><span>Tests, build, and caveats</span></div>
+    <div class="item"><b>09 · Git appendix</b><span>Graph, file map, and sources</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 2. SNAPSHOT -->
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">02 · Repository snapshot</div>
+    <h2>The state of the repository on 9 November 2026</h2>
+    <p class="lede">All figures below are derived from the git object database at <code>1617a54</code> and from the local build. They are reproduced here so the guide can quote a dated, verifiable snapshot instead of an undated claim.</p>
+  </div>
+
+  <table class="kv">
+    <tr><td>Remote</td><td><code>https://github.com/Sameer200506/radiology.git</code></td></tr>
+    <tr><td>Branch / HEAD</td><td><code>main</code> → <code>1617a54</code> (<code>1617a5414ca97dd19f38f7faa02b0e9467c5dc8a</code>)</td></tr>
+    <tr><td>HEAD commit</td><td>Add per-user ChatGPT plan connection via OAuth — 2026-11-03 10:48:36 +0530</td></tr>
+    <tr><td>History</td><td>18 commits total; 16 after the application baseline <code>ac16543</code></td></tr>
+    <tr><td>Tracked tree</td><td>177 files; 162 TypeScript/TSX files; 26,800 lines of TS/TSX</td></tr>
+    <tr><td>Tests</td><td>19 unit files + 1 live integration file; 442 unit tests passing</td></tr>
+    <tr><td>Build</td><td>Next.js 16.4.0 production build succeeds; 16 static pages generated; TypeScript passes</td></tr>
+    <tr><td>Working tree</td><td>Clean at HEAD before this documentation set was added; <code>docs/</code> is new and untracked</td></tr>
+  </table>
+
+  <div class="chart">
+    <div class="eyebrow" style="margin-bottom:4pt">Commit activity by date</div>
+    <div class="bars">
+      <div class="bar"><div class="cnt">6</div><div class="fill" style="height:100%"></div><div class="lbl">8 Oct</div></div>
+      <div class="bar"><div class="cnt">2</div><div class="fill" style="height:33%"></div><div class="lbl">10 Oct</div></div>
+      <div class="bar"><div class="cnt">1</div><div class="fill" style="height:17%"></div><div class="lbl">14 Oct</div></div>
+      <div class="bar"><div class="cnt">4</div><div class="fill" style="height:67%"></div><div class="lbl">17 Oct</div></div>
+      <div class="bar"><div class="cnt">2</div><div class="fill" style="height:33%"></div><div class="lbl">18 Oct</div></div>
+      <div class="bar"><div class="cnt">2</div><div class="fill" style="height:33%"></div><div class="lbl">22 Oct</div></div>
+      <div class="bar"><div class="cnt">1</div><div class="fill hot" style="height:17%"></div><div class="lbl">3 Nov</div></div>
+    </div>
+    <div class="footnote" style="margin-top:5pt; border:0; padding:0">Total 18 commits. The 8 October spike includes the initial Create Next App commit, the application build, and four sign-in fixes. The 3 November commit is the latest feature release.</div>
+  </div>
+
+  <div class="grid-2" style="margin-top:9pt">
+    <div class="callout" style="margin:0">
+      <div class="t">What “baseline” means here</div>
+      <p><code>ac16543</code> is the commit that introduced the application and the first full guide (139 files, +33,504/−4,332). This update treats everything after it as the delta the guide has to absorb. The two commits before it contain only scaffolding and the initial Create Next App files.</p>
+    </div>
+    <div class="callout violet" style="margin:0">
+      <div class="t">How to reproduce these numbers</div>
+      <p><code>git rev-list --count ac16543..HEAD</code> → 16<br>
+      <code>git diff --shortstat ac16543..HEAD</code> → 96 files, +9,100/−1,136<br>
+      <code>npm test</code> → 19 files, 442 tests passed</p>
+    </div>
+  </div>
+
+  <h3>Release window at a glance</h3>
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Release</th><th>Git evidence</th><th class="num">Scale</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>8–14 Oct</td><td>Sign-in, session, and Vercel reliability</td><td><code>c42f693</code> … <code>fa08c57</code></td><td class="num">9 files · +606/−89</td></tr>
+      <tr><td>10 Oct</td><td>Analysis upload persistence + wizard updates</td><td><code>ce33aad</code></td><td class="num">10 files · +227/−66</td></tr>
+      <tr><td>17 Oct</td><td>Wizard workflow, bounded Firestore, database diagnostic</td><td><code>9da0cf1</code> … <code>81c9e20</code></td><td class="num">16 files · +736/−210</td></tr>
+      <tr><td>17–18 Oct</td><td>Gemini provider + model resilience</td><td><code>47127a4</code>, <code>156f98c</code>, <code>2c626c3</code></td><td class="num">9 files · +841/−176</td></tr>
+      <tr><td>22 Oct</td><td>Local storage, diagnostics, free-tier vision</td><td><code>fd841f1</code></td><td class="num">17 files · +1,299/−37</td></tr>
+      <tr><td>22 Oct</td><td>Glassmorphism design system</td><td><code>3a8fec6</code></td><td class="num">38 files · +1,867/−679</td></tr>
+      <tr><td>3 Nov</td><td>Per-user ChatGPT plan connection</td><td><code>1617a54</code></td><td class="num">28 files · +3,775/−10</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ 3. LEDGER -->
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">03 · Commit ledger</div>
+    <h2>Every commit after the guide baseline</h2>
+    <p class="lede">Sixteen commits, in reverse chronological order. The “Scale” column is the number of files touched and the added/removed line count reported by git. Use this table as the source of truth for the guide's changelog.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Commit</th><th>Date</th><th>Type</th><th>Change</th><th class="num">Files</th><th class="num">+/−</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>1617a54</code></td><td>3 Nov</td><td><span class="tag feat">Feature</span></td><td>Add per-user ChatGPT plan connection via OAuth</td><td class="num">28</td><td class="num">+3,775 / −10</td></tr>
+      <tr><td><code>3a8fec6</code></td><td>22 Oct</td><td><span class="tag ui">UI</span></td><td>Revamp frontend with a glassmorphism design system</td><td class="num">38</td><td class="num">+1,867 / −679</td></tr>
+      <tr><td><code>fd841f1</code></td><td>22 Oct</td><td><span class="tag feat">Feature</span></td><td>Add local storage driver, bucket diagnostics, and free-tier vision models</td><td class="num">17</td><td class="num">+1,299 / −37</td></tr>
+      <tr><td><code>2c626c3</code></td><td>18 Oct</td><td><span class="tag fix">Fix</span></td><td>Question generator fallback: 6144 budget, transient retries, 8192 repair cap</td><td class="num">2</td><td class="num">+18 / −4</td></tr>
+      <tr><td><code>156f98c</code></td><td>18 Oct</td><td><span class="tag fix">Fix</span></td><td>Gemini defaults moved to <code>gemini-3.8-flash</code> + <code>gemini-flash-latest</code></td><td class="num">4</td><td class="num">+36 / −24</td></tr>
+      <tr><td><code>47127a4</code></td><td>17 Oct</td><td><span class="tag feat">Feature</span></td><td>Add Google Gemini as an alternative AI provider</td><td class="num">7</td><td class="num">+787 / −148</td></tr>
+      <tr><td><code>81c9e20</code></td><td>17 Oct</td><td><span class="tag docs">Docs</span></td><td>Explain the missing-Cloud-Firestore-database save timeout</td><td class="num">2</td><td class="num">+22 / −1</td></tr>
+      <tr><td><code>b62ca11</code></td><td>17 Oct</td><td><span class="tag fix">Fix</span></td><td>Bound client Firestore calls; safety check made non-blocking</td><td class="num">3</td><td class="num">+187 / −65</td></tr>
+      <tr><td><code>9da0cf1</code></td><td>17 Oct</td><td><span class="tag fix">Fix</span></td><td>Wizard workflow: question load, step saves, resume, status tracking</td><td class="num">11</td><td class="num">+527 / −144</td></tr>
+      <tr><td><code>fa08c57</code></td><td>14 Oct</td><td><span class="tag fix">Fix</span></td><td>Lazily load firebase-admin to prevent Vercel module crashes</td><td class="num">2</td><td class="num">+37 / −18</td></tr>
+      <tr><td><code>2c0457f</code></td><td>10 Oct</td><td><span class="tag fix">Fix</span></td><td>Session cookie handling for LAN HTTP and Vercel sign-in</td><td class="num">4</td><td class="num">+61 / −5</td></tr>
+      <tr><td><code>ce33aad</code></td><td>10 Oct</td><td><span class="tag feat">Feature</span></td><td>Add analysis upload persistence and assessment wizard updates</td><td class="num">10</td><td class="num">+227 / −66</td></tr>
+      <tr><td><code>950f440</code></td><td>8 Oct</td><td><span class="tag fix">Fix</span></td><td>Session cookie race causing sign-in bounce to login</td><td class="num">4</td><td class="num">+185 / −31</td></tr>
+      <tr><td><code>f6804c3</code></td><td>8 Oct</td><td><span class="tag fix">Fix</span></td><td>Unconfigured-auth screen names the missing variables</td><td class="num">1</td><td class="num">+43 / −4</td></tr>
+      <tr><td><code>d4310d2</code></td><td>8 Oct</td><td><span class="tag fix">Fix</span></td><td>Sign-in hanging forever on plain-HTTP origins</td><td class="num">4</td><td class="num">+119 / −11</td></tr>
+      <tr><td><code>c42f693</code></td><td>8 Oct</td><td><span class="tag fix">Fix</span></td><td>Firebase client env detection in the browser</td><td class="num">1</td><td class="num">+30 / −9</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="t">Reading the ledger</div>
+    <p>“Files” counts unique paths in the commit's diff. Binary files and renames may not contribute to the line counts. The three largest changes — ChatGPT connection, glassmorphism, and local storage — account for roughly <strong>76% of all lines added</strong> in the update window.</p>
+  </div>
+
+  <h3>Type distribution</h3>
+  <div class="grid-3">
+    <div class="stat"><div class="n">5</div><div class="l">feature releases</div><div class="d">ce33aad, 47127a4, fd841f1, 3a8fec6, 1617a54</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">fix releases</div><div class="d">auth, wizard, provider, deployment</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">documentation commit</div><div class="d">81c9e20 — database diagnostic</div></div>
+  </div>
+</section>
+
+<!-- ============================================================ 4.1 CHATGPT -->
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">04 · Release highlights</div>
+    <h2>Per-user ChatGPT plan connection</h2>
+    <p class="lede"><code>1617a54</code> · 3 November 2026 · 28 files · +3,775 / −10 · the largest and most security-sensitive change in the update window.</p>
+  </div>
+
+  <div class="release">
+    <div class="top">
+      <h3>What shipped</h3>
+      <div class="meta"><code>1617a54</code><br>28 files · +3,775 / −10</div>
+    </div>
+    <p class="why">A signed-in user can connect their own ChatGPT Plus or Pro account from <strong>Settings → ChatGPT account</strong>. While connected, that user's AI requests are sent to the OpenAI Responses API with their own OAuth token, <code>store: false</code>, and streaming enabled. Usage is billed to their ChatGPT plan instead of the deployment's shared key. Everyone else keeps using the deployment provider.</p>
+
+    <div class="cols">
+      <div class="box">
+        <div class="k">Connection flow</div>
+        <ol style="margin-bottom:0">
+          <li>User opens Settings and chooses <strong>Continue with ChatGPT</strong>.</li>
+          <li>The app starts an OAuth/PKCE flow. Locally it uses OpenAI's dynamic registration and a <code>127.0.0.1</code> callback; hosted deployments use an approved client ID.</li>
+          <li>The callback seals access and refresh tokens with AES-256-GCM into chunked httpOnly cookies bound to the Firebase uid.</li>
+          <li>AI requests read the connection context first; the deployment key is only a fallback for users who are not connected.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <div class="k">What the guide must say</div>
+        <ul style="margin-bottom:0">
+          <li>Connection is optional and per user, not a deployment-wide provider.</li>
+          <li>It takes precedence over the deployment key.</li>
+          <li>If the plan is exhausted, usage was not approved, or the token was revoked, the request fails with a reconnect message — it does <strong>not</strong> silently fall back.</li>
+          <li>Tokens never enter localStorage, client JavaScript, or Firestore.</li>
+          <li><code>AI_CONNECTION_SECRET</code> keeps the cookie key stable across provider-key rotation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>New surface area</h3>
+  <table>
+    <thead><tr><th>Area</th><th>Files</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td>OAuth + handoff</td><td><code>lib/ai/chatgpt-oauth.ts</code>, <code>chatgpt-handoff.ts</code>, <code>chatgpt-redirect.ts</code></td><td>PKCE, dynamic registration, state, redirect validation, token exchange.</td></tr>
+      <tr><td>Transport</td><td><code>lib/ai/chatgpt.ts</code></td><td>Responses API calls, streaming, model selection, error classification.</td></tr>
+      <tr><td>Connection storage</td><td><code>lib/ai/chatgpt-connection.ts</code>, <code>connection-crypto.ts</code></td><td>Encrypted chunked cookies, uid binding, refresh rotation, revoke.</td></tr>
+      <tr><td>HTTP routes</td><td><code>app/api/ai/connection/chatgpt/{start,callback,complete}/route.ts</code>, <code>route.ts</code></td><td>Start, callback, completion handoff, status, disconnect.</td></tr>
+      <tr><td>Settings UI</td><td><code>components/dashboard/chatgpt-connection.tsx</code></td><td>Connect, status, plan-usage badge, vision capability, disconnect dialog.</td></tr>
+      <tr><td>Tests</td><td><code>chatgpt-oauth.test.ts</code>, <code>chatgpt-transport.test.ts</code>, <code>connection-crypto.test.ts</code></td><td>996 lines covering PKCE, redirect policy, sealing, uid binding, transport errors.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="callout amber" style="margin:0">
+      <div class="t">Local development constraint</div>
+      <p>OpenAI's dynamic registration requires the callback to be served from <code>127.0.0.1</code>. The app does this automatically even when you browse at <code>localhost</code>. Keep <code>NEXT_PUBLIC_APP_URL</code> set to the origin you actually use; the callback hands the connection back to that origin, where the session cookie lives.</p>
+    </div>
+    <div class="callout red" style="margin:0">
+      <div class="t">Hosted deployment constraint</div>
+      <p>A hosted deployment needs an OpenAI-approved client ID and redirect URI, set via <code>OPENAI_SIWC_CLIENT_ID</code> and <code>OPENAI_SIWC_REDIRECT_URI</code>. Without them, the Settings card reports the feature as unavailable rather than failing at the end of the flow.</p>
+    </div>
+  </div>
+
+  <div class="callout violet">
+    <div class="t">Screenshot status</div>
+    <p>The authenticated Settings card is described here but is <strong>not</strong> in the screenshot gallery: capturing it requires a live signed-in Firebase account. No test account was created for this document. The gallery therefore documents the public surfaces, which changed in the same release window.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 4.2 GLASS -->
+<section class="section flow">
+  <div class="section-head">
+    <div class="eyebrow">04 · Release highlights</div>
+    <h2>A glassmorphism design system</h2>
+    <p class="lede"><code>3a8fec6</code> · 22 October 2026 · 38 files · +1,867 / −679 · the change that invalidates every old UI screenshot in the guide.</p>
+  </div>
+
+  <p>The redesign replaced the previous flat yellow/green marketing and auth surfaces with a token-driven glass system: layered translucency, soft radial colour, a single ink scale, and one light/dark theme across marketing, auth, dashboard, wizard, results, and reports. It added six Radix-based primitives (<code>accordion</code>, <code>avatar</code>, <code>progress</code>, <code>select</code>, <code>separator</code>, <code>sheet</code>) and reworked the app shell, landing page, auth forms, dashboard lists, profile, settings, progress, and upload surfaces. A second band below the four steps states the boundaries explicitly: report text is transcribed as printed, and candidate explanations are labelled as possibilities, never conclusions.</p>
+
+  <div class="shots">
+    <figure>
+      <img src="screenshots/derived/hero-light.png" alt="Landing page hero in light mode">
+      <figcaption><b>Landing page, light mode.</b> Glass preview card, tokenized colour, and explicit “not a diagnosis” framing. Captured from the production build at 1440 px on 9 Nov 2026.</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/derived/hero-dark.png" alt="Landing page hero in dark mode">
+      <figcaption><b>Same surface, dark mode.</b> The theme is stored under <code>medassist-theme</code> by next-themes; both modes use the same tokens and component set.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="screenshots/derived/steps-light.png" alt="How it works and boundaries sections">
+    <figcaption><b>Supporting section.</b> The four-step “how it works” band. The guide's “what it actually does” section can now point at this rendered interface instead of describing it abstractly; the boundary cards immediately below it carry the same framing.</figcaption>
+  </figure>
+
+  <div class="callout amber">
+    <div class="t">Observed layout defect at 1440 px</div>
+    <p>At the capture width, the floating <strong>“Safety layer / Runs before AI”</strong> chip overlaps the last paragraph of the assessment-preview card. It is a genuine layout collision in the current build, not a screenshot artifact. The guide can either omit that chip from the hero figure or list it as a known cosmetic follow-up; this document crops above it for the clean hero and records it here.</p>
+  </div>
+
+  <h3>Guide implications</h3>
+  <ul>
+    <li>Replace every UI screenshot in the guide: old captures show the pre-redesign yellow surfaces.</li>
+    <li>Describe the design system as <strong>tokenized glass surfaces</strong>, not “a new colour scheme”; the meaningful change is the shared token and component layer.</li>
+    <li>Update the architecture table: styling remains Tailwind CSS v4, but the component row should mention the added Radix primitives and the sheet-based mobile navigation.</li>
+    <li>Add a line to the known-limitations or UI notes about the hero chip overlap if it is not fixed before publication.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 4.3 STORAGE -->
+<section class="section flow">
+  <div class="section-head">
+    <div class="eyebrow">04 · Release highlights</div>
+    <h2>Local storage, diagnostics, and honest vision</h2>
+    <p class="lede"><code>fd841f1</code> · 22 October 2026 · 17 files · +1,299 / −37 · removes Firebase Storage as a local prerequisite and makes storage/vision failures legible.</p>
+  </div>
+
+  <div class="release">
+    <div class="top">
+      <h3>What shipped</h3>
+      <div class="meta"><code>fd841f1</code><br>17 files · +1,299 / −37</div>
+    </div>
+    <p class="why">For local testing, <code>STORAGE_DRIVER=local</code> writes uploads to <code>.local-storage/</code> on the machine running the app and serves them back through <code>/api/storage/files</code> with the same session and ownership checks as production. Firestore metadata, analysis, and reports are unchanged. Leaving the variable empty uses real Firebase Storage.</p>
+    <div class="cols">
+      <div class="box">
+        <div class="k">New routes and modules</div>
+        <ul style="margin-bottom:0">
+          <li><code>/api/storage/files/[...path]</code> — authenticated local file reads.</li>
+          <li><code>/api/storage/status</code> — storage health probe.</li>
+          <li><code>lib/storage/local-driver.ts</code> — root confinement and write/read.</li>
+          <li><code>lib/storage/driver-client.ts</code> — driver selection.</li>
+          <li><code>lib/firebase/storage-health.ts</code> and <code>storage-diagnostics.ts</code> — bucket checks and actionable messages.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="k">Why it matters for the guide</div>
+        <ul style="margin-bottom:0">
+          <li>The old setup made Firebase Blaze a prerequisite just to try the wizard. That is no longer true.</li>
+          <li>Local storage is <strong>never</strong> appropriate on a deployment: the filesystem is not durable.</li>
+          <li>The app now probes the bucket before uploading and shows the real fix instead of <code>storage/unknown</code>.</li>
+          <li>Vision availability is explicit: the default model is text-only and the UI says so.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Setup delta</h3>
+  <pre><span class="c"># .env.local — local testing only</span>
+STORAGE_DRIVER=local
+LOCAL_STORAGE_DIR=            <span class="c"># optional; default &lt;project&gt;/.local-storage</span>
+
+<span class="c"># Leave both empty for real Firebase Storage (production default).</span></pre>
+
+  <div class="callout">
+    <div class="t">Verification</div>
+    <p>The commit adds 608 lines of tests across local-storage, local-storage-routes, storage-diagnostics, and storage-health. The production build succeeds, but Turbopack emits a warning that the dynamic filesystem read in <code>lib/storage/local-driver.ts</code> traces the whole project. It is a deployment-size warning, not a functional failure; the guide should mention it if it recommends <code>STORAGE_DRIVER=local</code> for development only.</p>
+  </div>
+
+  <h3>Vision-model wording</h3>
+  <p>The new <code>VisionNote</code> component distinguishes three states: a configured vision model, a text-only model, and an unavailable capability. The guide's “does not read medical images unless a vision model is configured” statement remains correct, but it should now name the free-tier vision models added in this commit and state that image analysis remains unavailable by default.</p>
+</section>
+
+<!-- ============================================================ 4.4 GEMINI -->
+<section class="section flow">
+  <div class="section-head">
+    <div class="eyebrow">04 · Release highlights</div>
+    <h2>Gemini, provider precedence, and model resilience</h2>
+    <p class="lede"><code>47127a4</code> · 17 Oct → <code>156f98c</code> · 18 Oct → <code>2c626c3</code> · 18 Oct · the guide's “Get an AI provider key” section is now a choice, not a single path.</p>
+  </div>
+
+  <div class="release">
+    <div class="top">
+      <h3>Google Gemini as an alternative provider</h3>
+      <div class="meta"><code>47127a4</code><br>7 files · +787 / −148</div>
+    </div>
+    <p class="why">Set <code>GEMINI_API_KEY</code> and the app uses Gemini instead of OpenRouter. This exists because <code>openrouter.ai</code> is blocked on some networks while Google is reachable. The provider is selected at runtime; the rest of the pipeline, schemas, safety layer, and persistence are unchanged. <code>lib/ai/provider-core.ts</code> holds the shared transport behaviour; <code>lib/ai/gemini.ts</code> is the Gemini adapter.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="callout" style="margin:0">
+      <div class="t">Corrected defaults</div>
+      <p><code>156f98c</code> moved the defaults from the retired <code>gemini-2.5-flash</code> / <code>gemini-2.0-flash</code> to <code>gemini-3.8-flash</code> and <code>gemini-flash-latest</code>, both verified with HTTP 200 at the time of the commit. The guide's example values must match the current <code>.env.example</code>.</p>
+    </div>
+    <div class="callout amber" style="margin:0">
+      <div class="t">Question budget and retries</div>
+      <p><code>2c626c3</code> raised the questions-stage budget to <strong>6144</strong> tokens for thinking-model overhead, lifted the repair cap to <strong>8192</strong>, and retries transient <code>MODEL_UNAVAILABLE</code> / <code>INVALID_RESPONSE</code> failures. The guide's cost-control paragraph should mention that the question stage may retry once on a transient provider failure.</p>
+    </div>
+  </div>
+
+  <h3>Provider selection rules</h3>
+  <table>
+    <thead><tr><th>Condition</th><th>Provider used</th><th>Guide wording</th></tr></thead>
+    <tbody>
+      <tr><td><code>GEMINI_API_KEY</code> is set</td><td>Google Gemini</td><td>“When set, Gemini takes precedence.”</td></tr>
+      <tr><td>Only <code>OPENROUTER_API_KEY</code> is set</td><td>OpenRouter</td><td>“The default provider; <code>auto</code> survives free-tier churn.”</td></tr>
+      <tr><td>Both are set</td><td>Gemini</td><td>“Either key is enough; Gemini wins if both are present.”</td></tr>
+      <tr><td>Neither is set</td><td>No AI</td><td>“Capabilities panel reports AI as unavailable; the app does not pretend.”</td></tr>
+      <tr><td>A user has connected ChatGPT</td><td>That user's ChatGPT plan</td><td>“Takes precedence over the deployment provider for that user.”</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Environment block to add</h3>
+  <pre><span class="c"># Optional: Google Gemini, selected when this key is present</span>
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.8-flash
+GEMINI_FALLBACK_MODEL=gemini-flash-latest
+GEMINI_IMAGE_MODEL=           <span class="c"># optional vision override</span>
+GEMINI_TIMEOUT_MS=
+GEMINI_MAX_TOKENS=</pre>
+
+  <div class="footnote">The current <code>.env.example</code> remains the canonical annotated list. The values above are the ones the guide should show in its copy/paste block; do not copy the retired 2.5/2.0 defaults from older commits.</div>
+</section>
+
+<!-- ============================================================ 4.5 RELIABILITY -->
+<section class="section flow">
+  <div class="section-head">
+    <div class="eyebrow">04 · Release highlights</div>
+    <h2>Reliability fixes the guide should stop apologising for</h2>
+    <p class="lede">Ten fixes between 8 and 18 October removed failure modes that the original guide documented as limitations or worked around in setup. Several old troubleshooting notes can be shortened or retired.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Commit</th><th>Failure that was fixed</th><th>Guide effect</th></tr></thead>
+    <tbody>
+      <tr><td><code>c42f693</code></td><td>Firebase client env detection failed in the browser.</td><td>No user-facing setup change; keep the env names.</td></tr>
+      <tr><td><code>d4310d2</code></td><td>Sign-in hung forever on plain-HTTP origins.</td><td>Retire the “plain HTTP is unsupported” workaround for local testing.</td></tr>
+      <tr><td><code>f6804c3</code></td><td>Unconfigured-auth screen did not name missing variables.</td><td>The guide can point at the in-app error instead of duplicating it.</td></tr>
+      <tr><td><code>950f440</code></td><td>Session cookie race bounced users back to login.</td><td>Retire the “sign in twice” troubleshooting note.</td></tr>
+      <tr><td><code>ce33aad</code></td><td>Analysis uploads were not persisted with the assessment.</td><td>Add upload persistence to the wizard/assessment description.</td></tr>
+      <tr><td><code>2c0457f</code></td><td>Session cookies failed on LAN HTTP and Vercel sign-in.</td><td>Update the cookie section: secure flags now adapt to the request.</td></tr>
+      <tr><td><code>fa08c57</code></td><td>Vercel module crash from eager <code>firebase-admin</code> loading.</td><td>Retire the “ERR_REQUIRE_ESM” deployment note.</td></tr>
+      <tr><td><code>9da0cf1</code></td><td>Question load, step saves, resume, and status tracking were unreliable.</td><td>Update the wizard flow and “resume an assessment” description.</td></tr>
+      <tr><td><code>b62ca11</code></td><td>Client Firestore calls could stall the wizard indefinitely.</td><td>Replace “saving may hang” with the bounded-call behaviour.</td></tr>
+      <tr><td><code>81c9e20</code></td><td>Missing Cloud Firestore database produced an opaque timeout.</td><td>Keep the §4.2 missing-database trap; it is now explained in-app.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="t">What the guide can now retire</div>
+    <p>Four troubleshooting notes are no longer accurate: “sign in twice” (<code>950f440</code>), “plain HTTP does not work” (<code>d4310d2</code>), “Vercel crashes with <code>ERR_REQUIRE_ESM</code>” (<code>fa08c57</code>), and “saving can hang indefinitely” (<code>b62ca11</code>). Replace each with the fixed behaviour and keep the missing-database trap from <code>81c9e20</code>.</p>
+  </div>
+
+  <h3>Historical evidence — before the fix</h3>
+  <figure>
+    <img src="screenshots/before-vercel-error.png" alt="Historical Vercel function log showing ERR_REQUIRE_ESM">
+    <figcaption><b>Vercel function logs, 10 October 2026.</b> <code>DEL /api/auth/session 500</code> with <code>ERR_REQUIRE_ESM</code> from <code>firebase-admin</code>. Commit <code>fa08c57</code> made the Admin SDK load lazily; the deployment troubleshooting can now point here rather than warn generically.</figcaption>
+  </figure>
+
+  <div class="evidence-row">
+    <figure style="margin:0">
+      <img src="screenshots/before-signup-error.png" alt="Historical signup screen with session cookie error">
+      <figcaption><b>Old signup screen, 10 October 2026.</b> “You are signed in, but the browser could not keep the session.” Predates the glassmorphism UI.</figcaption>
+    </figure>
+    <div>
+      <div class="callout" style="margin-top:0">
+        <div class="t">Why keep an old screenshot?</div>
+        <p>It is direct evidence of the cookie failure that commits <code>950f440</code>, <code>d4310d2</code>, and <code>2c0457f</code> removed. It must not be used as a current UI reference.</p>
+      </div>
+      <div class="callout amber" style="margin-bottom:0">
+        <div class="t">Source</div>
+        <p>Both images were supplied in the project's chat inbox and are dated <strong>10 October 2026</strong>. The email shown is a synthetic example, not a real account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 5. CHECKLIST -->
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">05 · Guide update checklist</div>
+    <h2>Section-by-section edits for the README</h2>
+    <p class="lede">This is the practical patch list. Priorities: <strong>P0</strong> = factually wrong without it; <strong>P1</strong> = materially incomplete; <strong>P2</strong> = polish and screenshot refresh.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Guide section</th><th>Edit</th><th>Priority</th></tr></thead>
+    <tbody>
+      <tr><td>§1 What it actually does</td><td>Add per-user ChatGPT billing; add local-storage testing; clarify that image analysis remains unavailable by default.</td><td><span class="tag feat">P1</span></td></tr>
+      <tr><td>§2 Architecture table</td><td>AI row: “OpenRouter, Google Gemini, or a user's ChatGPT plan”. Styling row: add the glass token system; components row: add the six new Radix primitives.</td><td><span class="tag feat">P1</span></td></tr>
+      <tr><td>§2 Model configuration</td><td>Document provider precedence and <code>auto</code>; add the Gemini defaults; note that ChatGPT connection wins per user.</td><td><span class="tag sec">P0</span></td></tr>
+      <tr><td>§2 Per-user ChatGPT plan</td><td>Add the new subsection: flow, constraints, env vars, security, and the no-silent-fallback rule.</td><td><span class="tag sec">P0</span></td></tr>
+      <tr><td>§4.2 Firebase / Storage</td><td>Add <code>STORAGE_DRIVER=local</code> and <code>LOCAL_STORAGE_DIR</code>; state “local development only, never a deployment”.</td><td><span class="tag feat">P1</span></td></tr>
+      <tr><td>§4.3 Get an AI provider key</td><td>Make it a two-provider choice; add Gemini, the precedence rule, and the corrected model ids.</td><td><span class="tag sec">P0</span></td></tr>
+      <tr><td>§5 Environment variables</td><td>Add the 15 new variables (table in §06). Update required/optional wording.</td><td><span class="tag sec">P0</span></td></tr>
+      <tr><td>§7 Testing</td><td><strong>324 → 442</strong> unit tests; add the new test files and the ChatGPT/Gemini/local-storage coverage.</td><td><span class="tag sec">P0</span></td></tr>
+      <tr><td>§8 Deployment</td><td>Add the hosted ChatGPT client-ID requirement; keep the Vercel steps unchanged.</td><td><span class="tag feat">P1</span></td></tr>
+      <tr><td>§9 Security model</td><td>Add OAuth token sealing (AES-256-GCM, chunked httpOnly cookies, uid associated data, 30-day refresh rotation, revoke on disconnect).</td><td><span class="tag sec">P0</span></td></tr>
+      <tr><td>§10 Known limitations</td><td>Add: ChatGPT plan limits are shared across apps; hosted connection needs approval; local storage is not durable; the hero-chip overlap is cosmetic.</td><td><span class="tag feat">P1</span></td></tr>
+      <tr><td>§11 Project structure</td><td>Add <code>lib/ai/chatgpt*</code>, <code>lib/ai/provider-core.ts</code>, <code>lib/storage/</code>, <code>lib/firebase/storage-*</code>, <code>app/api/storage/*</code>, <code>app/api/ai/connection/chatgpt/*</code>, and the new tests.</td><td><span class="tag feat">P1</span></td></tr>
+      <tr><td>Screenshots (all)</td><td>Replace every pre-22-October UI capture with the images in §07.</td><td><span class="tag ui">P2</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Copy-ready snippets</h3>
+  <h4>Testing count</h4>
+  <pre><span class="c">// Replace the §7 paragraph</span>
+The unit suite is hermetic: 442 tests across 19 files, no network access,
+no credentials, and no AI tokens. It runs identically on a laptop and in CI.
+The live integration project remains separate and spends tokens when run.</pre>
+
+  <div class="callout">
+    <div class="t">Do not delete the missing-database trap</div>
+    <p>Commit <code>81c9e20</code> improved the in-app explanation and the README note; it did not remove the requirement to create a Cloud Firestore database. Keep the §4.2 trap and the REST probe. The same is true of the security rules: they remain the access boundary.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 6. ENV -->
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">06 · Environment variables</div>
+    <h2>Fifteen new keys, three feature areas</h2>
+    <p class="lede">These are the variables added in the update window. They supplement — do not replace — the six public Firebase values, one AI provider key, and <code>NEXT_PUBLIC_APP_URL</code> that the guide already marks as required.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Variable</th><th>Purpose</th><th>Default / required</th><th>Exposure</th></tr></thead>
+    <tbody>
+      <tr><td><code>GEMINI_API_KEY</code></td><td>Enables Gemini and selects it over OpenRouter.</td><td>Optional; either this or OpenRouter</td><td>Server only</td></tr>
+      <tr><td><code>GEMINI_MODEL</code></td><td>Primary Gemini model.</td><td><code>gemini-3.8-flash</code></td><td>Server only</td></tr>
+      <tr><td><code>GEMINI_FALLBACK_MODEL</code></td><td>Fallback model in the chain.</td><td><code>gemini-flash-latest</code></td><td>Server only</td></tr>
+      <tr><td><code>GEMINI_IMAGE_MODEL</code></td><td>Optional vision override.</td><td>Empty; capability reported honestly</td><td>Server only</td></tr>
+      <tr><td><code>GEMINI_TIMEOUT_MS</code></td><td>Provider-scoped request timeout.</td><td>Empty; shared default</td><td>Server only</td></tr>
+      <tr><td><code>GEMINI_MAX_TOKENS</code></td><td>Provider-scoped output budget.</td><td>Empty; stage budgets apply</td><td>Server only</td></tr>
+      <tr><td><code>AI_CONNECTION_SECRET</code></td><td>Encrypts the ChatGPT connection cookie (AES-256-GCM).</td><td>Strongly recommended in production</td><td>Server only</td></tr>
+      <tr><td><code>OPENAI_SIWC_CLIENT_ID</code></td><td>Approved OpenAI client ID for a hosted deployment.</td><td>Required only for hosted ChatGPT</td><td>Server only</td></tr>
+      <tr><td><code>OPENAI_SIWC_REDIRECT_URI</code></td><td>Registered HTTPS callback for that client.</td><td>Required with the client ID</td><td>Server only</td></tr>
+      <tr><td><code>OPENAI_AGENT_HOST_ID</code></td><td>Stable dynamic-registration host id.</td><td>Optional</td><td>Server only</td></tr>
+      <tr><td><code>CHATGPT_MODEL</code></td><td>Optional ChatGPT model pin.</td><td>Empty; provider default</td><td>Server only</td></tr>
+      <tr><td><code>CHATGPT_FALLBACK_MODEL</code></td><td>Optional ChatGPT fallback pin.</td><td>Empty; provider default</td><td>Server only</td></tr>
+      <tr><td><code>CHATGPT_VISION_MODEL</code></td><td>Vision-capable ChatGPT model pin.</td><td>Empty; vision never inferred</td><td>Server only</td></tr>
+      <tr><td><code>STORAGE_DRIVER</code></td><td><code>local</code> writes uploads to disk instead of Firebase Storage.</td><td>Empty = Firebase Storage</td><td>Server only</td></tr>
+      <tr><td><code>LOCAL_STORAGE_DIR</code></td><td>Overrides the local storage root.</td><td><code>&lt;project&gt;/.local-storage</code></td><td>Server only</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout amber">
+    <div class="t">Do not put any of these in <code>NEXT_PUBLIC_*</code></div>
+    <p>Only the six Firebase web-config values and <code>NEXT_PUBLIC_APP_URL</code> are designed to be public. Every key in the table above is server-only. The provider clients and the Admin wrapper import <code>server-only</code>, so an accidental client import fails the build rather than shipping a credential.</p>
+  </div>
+
+  <h3>Minimum working set</h3>
+  <table>
+    <thead><tr><th>Goal</th><th>Keys</th></tr></thead>
+    <tbody>
+      <tr><td>Run with OpenRouter</td><td>6 Firebase public values + <code>OPENROUTER_API_KEY</code> + <code>NEXT_PUBLIC_APP_URL</code></td></tr>
+      <tr><td>Run with Gemini instead</td><td>6 Firebase public values + <code>GEMINI_API_KEY</code> + <code>NEXT_PUBLIC_APP_URL</code></td></tr>
+      <tr><td>Try uploads without Firebase Storage</td><td>Above + <code>STORAGE_DRIVER=local</code></td></tr>
+      <tr><td>Enable per-user ChatGPT plans</td><td>Above + <code>AI_CONNECTION_SECRET</code>; add <code>OPENAI_SIWC_*</code> on a hosted deployment</td></tr>
+      <tr><td>Longer session cookie</td><td>Above + Firebase Admin credentials (optional; verification only)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ 7. GALLERY -->
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">07 · Screenshot gallery</div>
+    <h2>The current interface, light and dark</h2>
+    <p class="lede">Captured from the production build on 9 November 2026 at 1440 px. These are the replacements for the guide's pre-redesign screenshots. All visible data is illustrative; no patient data is present.</p>
+  </div>
+
+  <div class="shots">
+    <figure>
+      <img src="screenshots/derived/login-tight.png" alt="Sign-in screen, light mode">
+      <figcaption><b>Sign in — light.</b> Split glass panel, provider sign-in, email/password, and the account-scoping copy. No session banner is shown in the healthy state.</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/derived/login-dark-tight.png" alt="Sign-in screen, dark mode">
+      <figcaption><b>Sign in — dark.</b> The same component and tokens; only the theme changes. This is useful evidence that the redesign is a system, not a one-off page.</figcaption>
+    </figure>
+  </div>
+
+  <div class="shots" style="margin-top:8pt">
+    <figure>
+      <img src="screenshots/derived/signup-tight.png" alt="Create account screen">
+      <figcaption><b>Create account.</b> The current signup surface. Compare with the historical session-error capture in §04; the banner is absent because the cookie race was fixed.</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/derived/faq-tight.png" alt="FAQ page">
+      <figcaption><b>FAQ.</b> Ten accordion entries covering diagnosis, medication, imaging, uploads, emergencies, cost, deletion, and HIPAA. The guide can link here instead of repeating the answers.</figcaption>
+    </figure>
+  </div>
+
+  <div class="callout">
+    <div class="t">Capture method</div>
+    <p>Production build (<code>next build</code> + <code>next start -p 3001</code>) rendered in headless Chrome at 1440 px, device scale 1. Light and dark captures were seeded through the next-themes key <code>medassist-theme</code>. Crops were made from the full-page captures, not from separate renders.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 8. VERIFICATION -->
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">08 · Verification log</div>
+    <h2>What was run, what passed, and what was not tested</h2>
+    <p class="lede">A guide update is only useful if the claims behind it are dated. This page records the exact checks performed for this document.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Check</th><th>Command</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Unit suite</td><td><code>npm test</code></td><td><strong>442 passed</strong>, 19 files, 2.07 s</td></tr>
+      <tr><td>Production build</td><td><code>npm run build</code></td><td>Success; 16 static pages; TypeScript passed</td></tr>
+      <tr><td>Production serve + screenshots</td><td><code>npm run start -- -p 3001</code></td><td>Success; 1440 px captures</td></tr>
+      <tr><td>Git snapshot</td><td><code>git rev-parse HEAD</code>, <code>git diff --shortstat</code></td><td><code>1617a54</code>; 96 files, +9,100/−1,136</td></tr>
+      <tr><td>Live AI integration</td><td><code>npm run test:integration</code></td><td><strong>Not run</strong> — spends free-tier tokens</td></tr>
+      <tr><td>Authenticated UI capture</td><td>—</td><td><strong>Not performed</strong> — no test account was created</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Build warnings worth recording</h3>
+  <ul>
+    <li><strong>Turbopack filesystem-tracing warning</strong> in <code>lib/storage/local-driver.ts</code>. The dynamic read causes the whole project to be traced into the server output. It does not fail the build, but it can slow deployments or hit size limits. The local driver is intended for development only.</li>
+    <li><strong>Next.js security advisory.</strong> Next.js 16.4.0 reports a known security vulnerability and recommends an upgrade. This is independent of the feature work in this guide update; it should be addressed before any production deployment.</li>
+  </ul>
+
+  <div class="callout red">
+    <div class="t">Do not overstate this document</div>
+    <p>This is a documentation update, not a clinical validation. The deterministic triage rules remain an illustrative, non-validated baseline. The screenshots show synthetic or illustrative data. The per-user ChatGPT connection was not exercised end-to-end against a live account for this document. The guide should keep every existing safety caveat.</p>
+  </div>
+
+  <h3>Known issues to carry into the guide</h3>
+  <ul class="checklist">
+    <li>Hero “Safety layer” chip overlaps the preview footnote at 1440 px (cosmetic; see §04).</li>
+    <li>ChatGPT plan usage is shared across apps on the same OpenAI account; Plus limits apply.</li>
+    <li>A hosted ChatGPT connection requires OpenAI approval; local dynamic registration is not a production substitute.</li>
+    <li><code>STORAGE_DRIVER=local</code> is not durable and must never be set on Vercel or any ephemeral runtime.</li>
+    <li>The live integration suite and the Firebase rules emulator were not run in this environment.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 9. APPENDIX -->
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">09 · Git appendix</div>
+    <h2>Graph, file map, and provenance</h2>
+    <p class="lede">The raw evidence behind the tables. The graph is limited to <code>main</code>; local Cline checkpoint refs exist in the repository but are not part of the product history and are deliberately omitted.</p>
+  </div>
+
+  <h3>Commit graph — main</h3>
+  <pre><span class="g">*</span> 1617a54 (HEAD -&gt; main, origin/main) Add per-user ChatGPT plan connection via OAuth
+<span class="g">*</span> 3a8fec6 Revamp frontend with a glassmorphism design system
+<span class="g">*</span> fd841f1 Add local storage driver, bucket diagnostics, and free-tier vision models
+<span class="g">*</span> 2c626c3 Fix AI question generator fallback
+<span class="g">*</span> 156f98c Fix Gemini: switch defaults to gemini-3.8-flash + gemini-flash-latest
+<span class="g">*</span> 47127a4 Add Google Gemini as an alternative AI provider
+<span class="g">*</span> 81c9e20 Explain the missing-Cloud-Firestore-database condition
+<span class="g">*</span> b62ca11 Bound all client Firestore calls
+<span class="g">*</span> 9da0cf1 Fix assessment wizard workflow
+<span class="g">*</span> fa08c57 Lazily load firebase-admin
+<span class="g">*</span> 2c0457f Fix session cookie handling for LAN HTTP and Vercel
+<span class="g">*</span> ce33aad Add analysis upload persistence and assessment wizard updates
+<span class="g">*</span> 950f440 Fix session cookie race
+<span class="g">*</span> f6804c3 Make the unconfigured-auth screen name the missing variables
+<span class="g">*</span> d4310d2 Fix sign-in hanging forever on plain-HTTP origins
+<span class="g">*</span> c42f693 Fix Firebase client env detection in the browser
+<span class="g">*</span> ac16543 Build MedAssist AI clinical decision-support app   <span class="c">&lt;- guide baseline</span>
+<span class="g">*</span> f76ca26 Initial commit from Create Next App</pre>
+
+  <h3>File map — where the new work lives</h3>
+  <table>
+    <thead><tr><th>Path</th><th>Introduced / changed by</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>lib/ai/chatgpt.ts</code></td><td><code>1617a54</code></td><td>Responses API transport, streaming, model selection, error handling.</td></tr>
+      <tr><td><code>lib/ai/chatgpt-oauth.ts</code></td><td><code>1617a54</code></td><td>PKCE, dynamic registration, redirect policy, token exchange.</td></tr>
+      <tr><td><code>lib/ai/connection-crypto.ts</code></td><td><code>1617a54</code></td><td>AES-256-GCM sealing with the Firebase uid as associated data.</td></tr>
+      <tr><td><code>lib/ai/provider-core.ts</code></td><td><code>47127a4</code></td><td>Shared transport behaviour for OpenRouter and Gemini.</td></tr>
+      <tr><td><code>lib/storage/local-driver.ts</code></td><td><code>fd841f1</code></td><td>Root-confined local filesystem driver.</td></tr>
+      <tr><td><code>components/dashboard/chatgpt-connection.tsx</code></td><td><code>1617a54</code></td><td>Settings card, status, plan-usage badge, disconnect flow.</td></tr>
+      <tr><td><code>app/globals.css</code></td><td><code>3a8fec6</code></td><td>Glass tokens, surfaces, light/dark variables, motion.</td></tr>
+      <tr><td><code>components/ui/sheet.tsx</code></td><td><code>3a8fec6</code></td><td>Mobile navigation and overlay primitive.</td></tr>
+      <tr><td><code>tests/chatgpt-oauth.test.ts</code></td><td><code>1617a54</code></td><td>OAuth state, redirect, and handoff tests.</td></tr>
+      <tr><td><code>tests/chatgpt-transport.test.ts</code></td><td><code>1617a54</code></td><td>Transport, streaming, and error-classification tests.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Provenance</h3>
+  <p class="small">Git data: local repository at <code>C:\Users\moham\Desktop\PROJECTS\radiology assistant\medassist-ai</code>, read on 9 November 2026. HEAD <code>1617a5414ca97dd19f38f7faa02b0e9467c5dc8a</code>. Commit statistics from <code>git log --numstat</code>. Test result from <code>npm test</code> (Vitest 5.0.3). Build output from <code>npm run build</code>. Screenshots from <code>next start</code> on port 3001. Historical “before” screenshots supplied in the project chat inbox and dated 10 October 2026.</p>
+
+  <div class="footnote">This document is a guide supplement, not a replacement for the full README. Where the two disagree, the repository at <code>1617a54</code> and the current <code>.env.example</code> are the source of truth.</div>
+</section>
+
+</body>
+</html>
