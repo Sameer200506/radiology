@@ -95,22 +95,26 @@ await updateUserProfile({ settings: patch as unknown as UserSettings });
   const ruleSet = React.useMemo(() => describeRuleSet(), []);
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
       <header>
         <p className="eyebrow">Preferences</p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">Settings</h1>
+        <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">
+          Settings
+        </h1>
       </header>
 
       <Card variant="glass" padding="md">
-        <h2 className="text-sm font-semibold tracking-tight text-ink">Appearance</h2>
-        <p className="mt-1 text-sm text-muted">Choose light, dark, or follow your system setting.</p>
+        <h2 className="text-base font-semibold tracking-tight text-ink">Appearance</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">
+          Choose light, dark, or follow your system setting.
+        </p>
         <div className="mt-4">
           <ThemeToggle className="max-w-sm" />
         </div>
       </Card>
 
       <Card variant="glass" padding="md">
-        <h2 className="text-sm font-semibold tracking-tight text-ink">Motion & data</h2>
+        <h2 className="text-base font-semibold tracking-tight text-ink">Motion & data</h2>
 
         <div className="mt-2 divide-y divide-line">
           <SwitchField
@@ -142,14 +146,14 @@ await updateUserProfile({ settings: patch as unknown as UserSettings });
       <ChatGptConnection />
 
       <Card variant="glass" padding="md">
-        <h2 className="text-sm font-semibold tracking-tight text-ink">What this deployment can do</h2>
-        <p className="mt-1 text-sm text-muted">
+        <h2 className="text-base font-semibold tracking-tight text-ink">What this deployment can do</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">
           Determined from the server configuration, so it reflects reality rather than intent.
         </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl border border-line/80 bg-surface/35 p-4 backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-subtle">
               AI analysis
             </p>
             <p className="mt-2 flex items-center gap-2 text-sm text-ink">
@@ -166,7 +170,7 @@ await updateUserProfile({ settings: patch as unknown as UserSettings });
           </div>
 
           <div className="rounded-2xl border border-line/80 bg-surface/35 p-4 backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-subtle">
               Image analysis
             </p>
             <p className="mt-2">
@@ -188,9 +192,9 @@ await updateUserProfile({ settings: patch as unknown as UserSettings });
           <div>
             <div className="flex items-center gap-2">
               <Database className="size-4 text-brand" aria-hidden="true" />
-              <h2 className="text-sm font-semibold tracking-tight text-ink">Safety rules</h2>
+              <h2 className="text-base font-semibold tracking-tight text-ink">Safety rules</h2>
             </div>
-            <p className="mt-1 max-w-md text-sm leading-relaxed text-muted">
+            <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted">
               The deterministic rule set that runs before and independently of the AI. Ruleset
               version <span className="font-medium text-ink">{TRIAGE_RULESET_VERSION}</span>.
             </p>
@@ -201,7 +205,7 @@ await updateUserProfile({ settings: patch as unknown as UserSettings });
         </div>
 
         {rulesOpen ? (
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-5 space-y-4">
             {ruleSet.map((rule) => (
               <li key={rule.id} className="rounded-xl border border-line/80 bg-surface/35 p-3.5 backdrop-blur-sm">
                 <div className="flex flex-wrap items-center gap-2">
@@ -219,7 +223,7 @@ await updateUserProfile({ settings: patch as unknown as UserSettings });
                   ) : null}
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">{rule.rationale}</p>
-                <p className="mt-1 text-[0.6875rem] text-subtle">
+                <p className="mt-1 text-xs text-subtle">
                   rule id: <code className="font-mono">{rule.id}</code>
                 </p>
               </li>
@@ -243,7 +247,7 @@ await updateUserProfile({ settings: patch as unknown as UserSettings });
       <Card variant="glass" padding="md">
         <div className="flex items-center gap-2">
           <Info className="size-4 text-brand" aria-hidden="true" />
-          <h2 className="text-sm font-semibold tracking-tight text-ink">Your data</h2>
+          <h2 className="text-base font-semibold tracking-tight text-ink">Your data</h2>
         </div>
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
           Delete your account to remove your profile, every assessment, every uploaded file and

@@ -94,7 +94,7 @@ export function AuthCard({
               </ul>
 
               <div className="mt-auto pt-10">
-                <p className="text-[0.6875rem] uppercase tracking-[0.14em] text-subtle">
+                <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-subtle">
                   Educational use only
                 </p>
               </div>
@@ -103,7 +103,7 @@ export function AuthCard({
 
           {/* Form panel */}
           <div className="p-6 sm:p-9">
-            <h1 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{title}</h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">{title}</h1>
             <p className="mt-2 text-sm leading-relaxed text-muted">{subtitle}</p>
             <div className="mt-7">{children}</div>
             {footer ? (
@@ -386,7 +386,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
       <div className="flex items-center gap-3">
         <Separator className="flex-1" />
-        <span className="text-[0.6875rem] uppercase tracking-[0.14em] text-subtle">or</span>
+        <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-subtle">or</span>
         <Separator className="flex-1" />
       </div>
 

@@ -53,7 +53,7 @@ export function StoredAssessmentView({
             year: "numeric",
           })}
         </p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">{assessment.title}</h1>
+        <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">{assessment.title}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">{assessment.symptomSummary}</p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -79,7 +79,7 @@ export function StoredAssessmentView({
 
       {/* What the user provided */}
       <Card variant="glass" padding="md">
-        <h2 className="text-sm font-semibold tracking-tight text-ink">What you provided</h2>
+        <h2 className="text-base font-semibold tracking-tight text-ink">What you provided</h2>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
@@ -133,7 +133,7 @@ export function StoredAssessmentView({
 
       {/* Uploads */}
       <section aria-labelledby="stored-uploads">
-        <h2 id="stored-uploads" className="mb-3 text-sm font-semibold tracking-tight text-ink">
+        <h2 id="stored-uploads" className="mb-4 text-base font-semibold tracking-tight text-ink">
           Uploaded files ({uploads.length})
         </h2>
 
@@ -212,7 +212,7 @@ function ProvenanceCard({ analysis }: { analysis: StoredAnalysis }) {
     <Card variant="glass" padding="md" className="no-print">
       <div className="flex items-center gap-2">
         <ShieldCheck className="size-4 text-brand" aria-hidden="true" />
-        <h2 className="text-sm font-semibold tracking-tight text-ink">
+        <h2 className="text-base font-semibold tracking-tight text-ink">
           How this assessment was produced
         </h2>
       </div>

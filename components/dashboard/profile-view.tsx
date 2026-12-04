@@ -135,10 +135,12 @@ export function ProfileView() {  const { user, ready } = useAuth();
   };
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
       <header>
         <p className="eyebrow">Account</p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">Profile</h1>
+        <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">
+          Profile
+        </h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
           The values below pre-fill new assessments as a convenience. They are never used to decide
           anything, and you can leave them blank.
@@ -184,7 +186,7 @@ export function ProfileView() {  const { user, ready } = useAuth();
       </Card>
 
       <Card variant="glass" padding="md">
-        <h2 className="text-sm font-semibold tracking-tight text-ink">Preferences</h2>
+        <h2 className="text-base font-semibold tracking-tight text-ink">Preferences</h2>
 
         <form onSubmit={save} className="mt-5 space-y-5">
           <div className="space-y-1.5">

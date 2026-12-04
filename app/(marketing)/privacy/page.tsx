@@ -130,7 +130,7 @@ export default function PrivacyPage() {
           <section
             key={section.id}
             id={section.id}
-            className="glass scroll-mt-24 rounded-3xl p-5 sm:p-6"
+            className="glass scroll-mt-24 rounded-3xl p-6"
           >
             <div className="flex items-baseline gap-3">
               <span
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
               >
                 {String(sectionIndex + 1).padStart(2, "0")}
               </span>
-              <h2 className="text-lg font-semibold tracking-tight text-ink">{section.title}</h2>
+              <h2 className="text-base font-semibold tracking-tight text-ink">{section.title}</h2>
             </div>
             <ul className="mt-3 space-y-2.5 pl-7">
               {section.body.map((paragraph, index) => (

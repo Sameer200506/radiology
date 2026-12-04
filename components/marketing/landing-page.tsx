@@ -183,7 +183,7 @@ function Section({
           <p className="mt-4 text-pretty text-[0.9375rem] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
-      <div className="mt-10">{children}</div>
+      <div className="mt-12">{children}</div>
     </section>
   );
 }
@@ -209,7 +209,7 @@ export function LandingPage() {
                   Educational decision support — not a diagnosis
                 </Badge>
 
-                <h1 className="mt-7 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.65rem]">
+                <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.65rem]">
                   Understand Your Health Information With{" "}
                   <span className="text-gradient">AI-Assisted Analysis</span>
                 </h1>
@@ -307,7 +307,7 @@ export function LandingPage() {
                       key={row.label}
                       className="rounded-2xl border border-line/70 bg-surface/45 p-4 backdrop-blur-sm"
                     >
-                      <p className="text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-subtle">
+                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-subtle">
                         {row.label}
                       </p>
                       <p className={cn("mt-1.5 text-sm text-ink", row.tone)}>{row.value}</p>
@@ -315,7 +315,7 @@ export function LandingPage() {
                   ))}
                 </div>
 
-                <p className="mt-5 border-t border-line/60 pt-4 text-[0.6875rem] leading-relaxed text-subtle">
+                <p className="mt-5 border-t border-line/60 pt-4 text-xs leading-relaxed text-subtle">
                   Every category is tagged so you always know whether a statement came from you,
                   from your document, or from the model.
                 </p>
@@ -402,10 +402,10 @@ export function LandingPage() {
                     >
                       <Icon className="size-5 text-ink" aria-hidden="true" />
                     </div>
-                    <p className="mt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-brand">
+                    <p className="mt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-brand">
                       Step {index + 1}
                     </p>
-                    <h3 className="mt-1.5 text-sm font-semibold tracking-tight text-ink">{step.title}</h3>
+                    <h3 className="mt-1.5 text-base font-semibold leading-snug tracking-tight text-ink">{step.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
                   </Card>
                 </motion.div>
@@ -442,7 +442,7 @@ export function LandingPage() {
                   >
                     <Icon className="size-[1.15rem]" aria-hidden="true" />
                   </span>
-                  <h3 className="text-sm font-semibold tracking-tight text-ink">{item.title}</h3>
+                  <h3 className="text-base font-semibold leading-snug tracking-tight text-ink">{item.title}</h3>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-muted">{item.body}</p>
               </Card>
@@ -460,7 +460,7 @@ export function LandingPage() {
               <span className="flex size-11 items-center justify-center rounded-2xl border border-info/20 bg-info/12 text-info">
                 <ImageIcon className="size-[1.15rem]" aria-hidden="true" />
               </span>
-              <h3 className="text-sm font-semibold tracking-tight text-ink">
+              <h3 className="text-base font-semibold leading-snug tracking-tight text-ink">
                 Image analysis vs report analysis
               </h3>
             </div>
@@ -481,7 +481,7 @@ export function LandingPage() {
               <span className="flex size-11 items-center justify-center rounded-2xl border border-brand/20 bg-brand/12 text-brand">
                 <Stethoscope className="size-[1.15rem]" aria-hidden="true" />
               </span>
-              <h3 className="text-sm font-semibold tracking-tight text-ink">
+              <h3 className="text-base font-semibold leading-snug tracking-tight text-ink">
                 Designed for the appointment
               </h3>
             </div>
@@ -509,7 +509,7 @@ export function LandingPage() {
                 <span className="flex size-11 items-center justify-center rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/15 to-brand/5 text-brand">
                   <Icon className="size-[1.15rem]" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-sm font-semibold tracking-tight text-ink">{item.title}</h3>
+                <h3 className="mt-4 text-base font-semibold leading-snug tracking-tight text-ink">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
               </Card>
             );

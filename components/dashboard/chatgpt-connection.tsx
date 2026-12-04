@@ -160,7 +160,7 @@ export function ChatGptConnection() {
         <div className="flex items-start gap-2.5">
           <TriangleAlert className="mt-0.5 size-4 shrink-0 text-caution" aria-hidden="true" />
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-ink">ChatGPT account</h2>
+            <h2 className="text-base font-semibold tracking-tight text-ink">ChatGPT account</h2>
             <p className="mt-1 text-sm text-muted">{loadError}</p>
             <Button variant="secondary" size="sm" className="mt-3" onClick={() => void load()}>
               Try again
@@ -182,7 +182,7 @@ export function ChatGptConnection() {
               <Sparkles className="size-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="text-sm font-semibold tracking-tight text-ink">ChatGPT account</h2>
+              <h2 className="text-base font-semibold tracking-tight text-ink">ChatGPT account</h2>
               <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
                 Connect your ChatGPT Plus or Pro account to run this app&apos;s AI analysis on your
                 own plan instead of the deployment&apos;s shared AI key.

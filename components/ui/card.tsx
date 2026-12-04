@@ -18,8 +18,8 @@ const cardVariants = cva("relative rounded-[1.75rem]", {
     },
     padding: {
       none: "p-0",
-      sm: "p-4",
-      md: "p-5 sm:p-6",
+      sm: "p-5",
+      md: "p-6",
       lg: "p-6 sm:p-8",
     },
     hover: {
@@ -44,12 +44,15 @@ export function Card({ className, variant, padding, hover, ...props }: CardProps
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("flex flex-col gap-1.5", className)} {...props} />;
+  return <div className={cn("flex flex-col gap-2", className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h3 className={cn("text-base font-semibold tracking-tight text-ink", className)} {...props} />
+    <h3
+      className={cn("text-base font-semibold leading-snug tracking-tight text-ink", className)}
+      {...props}
+    />
   );
 }
 
@@ -58,11 +61,11 @@ export function CardDescription({ className, ...props }: React.HTMLAttributes<HT
 }
 
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("mt-4", className)} {...props} />;
+  return <div className={cn("mt-5", className)} {...props} />;
 }
 
 export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("mt-5 flex items-center gap-3", className)} {...props} />;
+  return <div className={cn("mt-6 flex items-center gap-3", className)} {...props} />;
 }
 
 export { cardVariants };

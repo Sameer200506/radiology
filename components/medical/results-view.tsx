@@ -228,7 +228,7 @@ export function ResultsView({ result }: { result: AssessmentResult }) {
                     </h3>
 
                     <div className="mt-4">
-                      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
+                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-subtle">
                         Why it may fit
                       </p>
                       <ul className="mt-2 space-y-1.5">
@@ -243,7 +243,7 @@ export function ResultsView({ result }: { result: AssessmentResult }) {
 
                     {explanation.whatWouldTestIt.length > 0 ? (
                       <div className="mt-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
+                        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-subtle">
                           What a clinician would check
                         </p>
                         <ul className="mt-2 space-y-1.5">
@@ -429,7 +429,7 @@ export function ResultsView({ result }: { result: AssessmentResult }) {
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Card variant="glass">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-subtle">
               Information used
             </p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
@@ -444,7 +444,7 @@ export function ResultsView({ result }: { result: AssessmentResult }) {
           </Card>
 
           <Card variant="glass">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-subtle">
               Not available
             </p>
             {result.missingInformation.length > 0 ? (

@@ -138,12 +138,12 @@ export function DashboardView() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <p className="eyebrow">Dashboard</p>
-              <span className="inline-flex items-center gap-1 rounded-full border border-brand/20 bg-brand/10 px-2 py-0.5 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-brand">
+              <span className="inline-flex items-center gap-1 rounded-full border border-brand/20 bg-brand/10 px-2 py-0.5 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-brand">
                 <ShieldCheck className="size-3" aria-hidden="true" />
                 Private workspace
               </span>
             </div>
-            <h1 className="mt-3 text-balance text-2xl font-semibold tracking-tight text-ink sm:text-[1.9rem]">
+            <h1 className="mt-3 text-balance text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">
               Welcome back, {firstName}
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
@@ -337,7 +337,7 @@ export function DashboardView() {
         {loading ? (
           <AssessmentCardSkeleton count={3} />
         ) : data && data.assessments.length > 0 ? (
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {data.assessments.slice(0, 5).map((item, index) => (
               <motion.li
                 key={item.id}
@@ -441,7 +441,7 @@ export function AssessmentCard({ item }: { item: AssessmentSummary }) {
       <Card variant="glass" hover="lift" padding="sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-2 text-sm font-medium text-ink">
+            <p className="flex items-center gap-2 text-[0.9375rem] font-medium leading-snug text-ink">
               <span className="truncate">{item.title}</span>
               {item.isDemo ? (
                 <Badge tone="accent" size="sm">

@@ -192,7 +192,17 @@
   h2,
   h3,
   h4 {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h1 {
+    line-height: 1.15;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   /* Visible, high-contrast focus for keyboard users only. */
@@ -465,9 +475,9 @@
   }
 
   .eyebrow {
-    font-size: 0.7rem;
-    font-weight: 650;
-    letter-spacing: 0.16em;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: hsl(var(--subtle));
   }

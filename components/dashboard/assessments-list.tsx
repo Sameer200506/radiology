@@ -125,11 +125,13 @@ export function AssessmentsListView() {
   };
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">History</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">My assessments</h1>
+          <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">
+            My assessments
+          </h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
             Every assessment is private to your account. Deleting one removes its uploads too.
           </p>
@@ -249,7 +251,7 @@ export function AssessmentsListView() {
         />
       ) : (
         <>
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {filtered.map((item) => (
               <li key={item.id} className="group relative">
                 <AssessmentCard item={item} />

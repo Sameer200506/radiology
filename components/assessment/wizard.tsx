@@ -119,7 +119,7 @@ export function AssessmentWizard() {
       <div className="space-y-7">
         <header>
           <Badge tone="brand">New assessment</Badge>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink">Before you start</h1>
+          <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">Before you start</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
             Start from scratch, or explore the whole workflow with a synthetic demo patient first.
             The demo data is invented — no real medical information is involved.
@@ -286,7 +286,7 @@ function ResultStep({
         <Badge tone="brand" size="lg">
           AI-Assisted Health Assessment
         </Badge>
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink">Assessment completed</h1>
+        <h1 className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">Assessment completed</h1>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
           Everything below was generated from the information you provided and the documents you
           uploaded. Read the limitations at the end before deciding what to do with it.

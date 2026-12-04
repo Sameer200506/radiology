@@ -116,7 +116,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="block text-[0.9375rem] font-semibold leading-tight tracking-tight text-ink">
             MedAssist AI
           </span>
-          <span className="mt-0.5 block text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-subtle">
+          <span className="mt-1 block text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-subtle">
             Clinical workspace
           </span>
         </span>
@@ -137,12 +137,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <nav aria-label="Main" className="flex-1 overflow-y-auto">
-        <p className="px-3 pb-2 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-subtle/80">
+        <p className="px-3 pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-subtle/80">
           Workspace
         </p>
         <ul className="space-y-1">{PRIMARY_NAV.map(navLink)}</ul>
 
-        <p className="px-3 pb-2 pt-6 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-subtle/80">
+        <p className="px-3 pb-2 pt-6 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-subtle/80">
           Account
         </p>
         <ul className="space-y-1">{SECONDARY_NAV.map(navLink)}</ul>
@@ -154,7 +154,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <ShieldCheck className="size-4 text-brand" aria-hidden="true" />
             <p className="text-xs font-semibold">Private by default</p>
           </div>
-          <p className="mt-1.5 text-[0.6875rem] leading-relaxed text-subtle">
+          <p className="mt-1.5 text-xs leading-relaxed text-subtle">
             Your uploads and assessments are visible only to your account.
           </p>
         </div>
@@ -173,7 +173,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           Sign out
         </Button>
 
-        <p className="px-1 text-[0.625rem] leading-relaxed text-subtle/80">
+        <p className="px-1 text-[0.6875rem] leading-relaxed text-subtle/80">
           Educational decision support. Not a diagnostic device.
         </p>
       </div>
@@ -217,7 +217,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <p className="truncate text-sm font-semibold tracking-tight text-ink">
                   {current?.label ?? "MedAssist AI"}
                 </p>
-                <p className="hidden truncate text-[0.6875rem] text-subtle sm:block">
+                <p className="hidden truncate text-xs text-subtle sm:block">
                   Workspace · Private and encrypted in transit
                 </p>
               </div>

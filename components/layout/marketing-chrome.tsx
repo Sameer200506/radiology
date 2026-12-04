@@ -24,7 +24,7 @@ export function MarketingHeader() {
             <span className="block text-[0.9375rem] font-semibold leading-tight tracking-tight text-ink">
               MedAssist AI
             </span>
-            <span className="hidden text-[0.625rem] font-medium uppercase tracking-[0.16em] text-subtle sm:block">
+            <span className="hidden text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-subtle sm:block">
               Understand your health information
             </span>
           </span>
@@ -81,7 +81,7 @@ export function MarketingFooter() {
               </span>
               <div>
                 <span className="block text-sm font-semibold text-ink">MedAssist AI</span>
-                <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-subtle">
+                <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-subtle">
                   Educational decision support
                 </span>
               </div>

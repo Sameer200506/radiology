@@ -6,7 +6,7 @@ import { urgencyPresentation } from "@/lib/medical/urgency";
 import type { UrgencyLevel } from "@/types/medical";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] backdrop-blur-md",
+  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] backdrop-blur-md",
   {
     variants: {
       tone: {
@@ -57,7 +57,7 @@ export function UrgencyBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border font-semibold uppercase tracking-[0.08em] backdrop-blur-md",
+        "inline-flex items-center gap-1.5 rounded-full border font-semibold uppercase tracking-[0.06em] backdrop-blur-md",
         presentation.chipClass,
         size === "lg" ? "px-3.5 py-1.5 text-xs" : "px-2.5 py-1 text-[0.6875rem]",
         className,

@@ -101,10 +101,12 @@ void load();
   };
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
       <header>
         <p className="eyebrow">Reports</p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">Saved reports</h1>
+        <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">
+          Saved reports
+        </h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
           A report is generated when you download a PDF or print an assessment. Sharing creates a
           read-only link — turn it off whenever you like.
@@ -133,7 +135,7 @@ void load();
           }
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="space-y-4">
           {reports.map((report) => (
             <li key={report.id}>
               <Card variant="glass" padding="sm">

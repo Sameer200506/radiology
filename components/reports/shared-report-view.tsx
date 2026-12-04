@@ -41,7 +41,7 @@ export function SharedReportView({
           <Badge tone="brand">Read-only shared view</Badge>
           <Badge tone="caution">Owner only</Badge>
         </div>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink">{title}</h1>
+        <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.75rem]">{title}</h1>
         <p className="mt-2 text-sm text-muted">
           Generated{" "}
           {new Date(createdAt).toLocaleDateString(undefined, {
